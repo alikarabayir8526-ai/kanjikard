@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#F6F7FB" id="metaTheme">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>KanjiKard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">漢</span>
+        <span class="brand-name">KanjiKard</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnSync" title="Senkronize et" aria-label="Senkronize et">
+          <svg viewBox="0 0 24 24" class="icon" id="syncIcon"><path d="M12 4V1L7 6l5 5V7a6 6 0 0 1 5.65 8.03l1.5 1.5A8 8 0 0 0 12 4zm0 16a6 6 0 0 1-5.65-8.03l-1.5-1.5A8 8 0 0 0 12 20v3l5-5-5-5v3z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Ayarlar" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M19.14 12.94a7.5 7.5 0 0 0 .06-.94 7.5 7.5 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.65 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.6 7.6 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.23.4.32.61.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.3 7.3 0 0 0 1.62-.94l2.39.96c.22.09.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Card area -->
+    <main class="stage-wrap">
+      <div class="card-stage" id="cardStage">
+        <div class="card" id="card" tabindex="0" role="button" aria-label="Kartı çevir">
+          <div class="card-face card-front">
+            <button class="star-btn" id="btnStarFront" title="Zor kelime olarak işaretle" aria-label="Yıldızla">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
+            </button>
+            <div class="kanji-text" id="frontText">漢字</div>
+            <div class="tap-hint" id="tapHint">dokun / boşluk = çevir</div>
+          </div>
+          <div class="card-face card-back">
+            <button class="star-btn" id="btnStarBack" title="Zor kelime olarak işaretle" aria-label="Yıldızla">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
+            </button>
+            <div class="reading-text" id="readingText">かんじ</div>
+            <div class="meaning-text" id="meaningText">kanji</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div class="counter" id="counter">0 / 0</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <footer class="controls">
+      <button class="icon-btn ctl" id="btnShuffle" title="Karıştır" aria-label="Karıştır">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn ctl big" id="btnPrev" title="Önceki" aria-label="Önceki">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+      </button>
+      <button class="flip-btn" id="btnFlip">Çevir</button>
+      <button class="icon-btn ctl big" id="btnNext" title="Sonraki" aria-label="Sonraki">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn ctl" id="btnWrite" title="Yazma alıştırması (S Pen)" aria-label="Yazma alıştırması">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>
+      </button>
+    </footer>
+
+    <!-- Settings modal -->
+    <div class="modal-backdrop" id="settingsBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-header">
+          <h2 id="settingsTitle">Ayarlar</h2>
+          <button class="icon-btn" id="btnCloseSettings" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Tema</label>
+          <div class="segmented" id="themeSeg">
+            <button data-value="light">Açık</button>
+            <button data-value="dark">Koyu</button>
+            <button data-value="system">Sistem</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Kart yönü</label>
+          <div class="segmented" id="directionSeg">
+            <button data-value="kanji">Kanji önde</button>
+            <button data-value="meaning">Anlam önde</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-row">
+            <span class="setting-label">Sadece yıldızlı (zor) kelimeler</span>
+            <span class="switch"><input type="checkbox" id="starredOnly"><span class="slider"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="sheetInput">Google Sheet bağlantısı veya ID</label>
+          <input type="text" id="sheetInput" class="text-input" spellcheck="false"
+                 placeholder="https://docs.google.com/spreadsheets/d/...">
+          <div class="setting-actions">
+            <button class="small-btn" id="btnTestSheet">Bağlantıyı test et</button>
+            <span class="sync-info" id="syncInfo"></span>
+          </div>
+        </div>
+
+        <div class="about">KanjiKard <span id="appVersion"></span> · veriler Google Sheets'ten senkronize edilir</div>
+      </div>
+    </div>
+
+    <!-- Writing (S Pen) overlay -->
+    <div class="ink-overlay" id="inkOverlay" hidden>
+      <div class="ink-topbar">
+        <div class="ink-word">
+          <span class="ink-kanji" id="inkKanji"></span>
+          <span class="ink-reading" id="inkReading"></span>
+        </div>
+        <div class="ink-actions">
+          <button class="small-btn" id="btnGuide">Kılavuz: Açık</button>
+          <button class="icon-btn" id="btnUndo" title="Geri al" aria-label="Geri al">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12.5 8c-2.65 0-5.05 .99-6.9 2.6L2 7v9h9l-3.62-3.62A8.01 8.01 0 0 1 12.5 10c3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 10.86 17.15 8 12.5 8z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="btnClearInk" title="Temizle" aria-label="Temizle">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="btnCloseInk" title="Kapat" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ink-canvas-wrap" id="inkCanvasWrap">
+        <div class="ink-guide" id="inkGuide"></div>
+        <canvas id="inkCanvas"></canvas>
+      </div>
+      <div class="ink-hint">S Pen veya parmağınızla yazın · basınç kalem kalınlığını değiştirir</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastAction" hidden></button></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ink.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
